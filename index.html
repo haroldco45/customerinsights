@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distrileco - Customer Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-blue-900 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-widest">DISTRILECO S.A.S</h1>
+            <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">Data Engine v2.0</span>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-8 px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-500">
+                <p class="text-gray-500 text-sm uppercase font-semibold">Ventas Totales</p>
+                <h2 id="totalVentas" class="text-3xl font-bold">$0</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                <p class="text-gray-500 text-sm uppercase font-semibold">Marcas Propias</p>
+                <h2 id="ventasPropias" class="text-3xl font-bold">$0</h2>
+                <p class="text-xs text-gray-400">Superarroz / Vistahermosa</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-red-500">
+                <p class="text-gray-500 text-sm uppercase font-semibold">Devoluciones</p>
+                <h2 id="totalDevs" class="text-3xl font-bold">$0</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold mb-4 text-center">Ventas por Marca</h3>
+                <canvas id="chartMarcas"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold mb-4 text-center">Rendimiento de Vendedores</h3>
+                <canvas id="chartVendedores"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Aquí conectarás la URL de tu Web App de Google Apps Script
+        const API_URL = "TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI";
+
+        async function fetchData() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                procesarDatos(data);
+            } catch (error) {
+                console.error("Error cargando datos:", error);
+            }
+        }
+
+        function procesarDatos(data) {
+            // Lógica para resumir ventas, marcas y vendedores
+            // Esto alimentará los gráficos de Chart.js automáticamente
+            console.log("Datos recibidos:", data);
+            // ... lógica de renderizado ...
+        }
+
+        // Ejecutar al cargar
+        // fetchData(); 
+    </script>
+</body>
+</html>
